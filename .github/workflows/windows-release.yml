@@ -1,0 +1,33 @@
+name: Publicar MyIDE para Windows
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/windows-release.yml'
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar dependências
+        working-directory: Python
+        run: python -m pip install -r requirements-pro.txt pyinstaller
+      - name: Gerar executável
+        working-directory: Python
+        run: python -m PyInstaller --noconfirm MyIDE.spec
+      - name: Publicar release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: windows-${{ github.run_number }}
+          RELEASE_COMMIT: ${{ github.sha }}
+        run: |
+          $exe = Get-Item -LiteralPath 'Python/dist/MyIDE.exe'
+          if ($exe.Length -lt 1MB) { throw 'Executável incompleto.' }
+          gh release create $env:RELEASE_TAG $exe.FullName --target $env:RELEASE_COMMIT --title "MyIDE para Windows" --notes "Executável Windows x64. Para rodar scripts pelo editor, instale Python 3.12. Os componentes opcionais de IA local estão descritos no README."
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
