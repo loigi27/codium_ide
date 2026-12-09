@@ -4,7 +4,7 @@ MyIDE é uma IDE para Windows escrita em Python com PySide6. Inclui editor com d
 
 ## Executável para Windows
 
-O executável pré-compilado ainda não está disponível neste repositório. Para gerar o MyIDE.exe, siga as instruções abaixo. Para executar scripts pelo editor, instale o Python 3.12 e deixe `python.exe` disponível no PATH.
+[Baixe o MyIDE.exe para Windows x64](https://github.com/loigi27/codium_ide/releases/latest/download/MyIDE.exe), salve em uma pasta gravável e abra com um duplo clique. Para executar scripts pelo editor, instale o Python 3.12 e deixe `python.exe` disponível no PATH.
 
 ## Rodar pelo código-fonte
 
