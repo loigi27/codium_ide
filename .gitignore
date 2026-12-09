@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
+logs/
+workspace/
+engine/
+models/
+*.gguf
+*.log
+*.bak
+.env

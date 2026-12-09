@@ -1,0 +1,6 @@
+PySide6
+requests
+Pygments
+jedi
+pyte
+pywinpty; sys_platform == "win32"
